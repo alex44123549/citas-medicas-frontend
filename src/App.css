@@ -1,0 +1,285 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #17243b;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #f5f7fb;
+}
+
+a {
+  text-decoration: none;
+}
+
+.app-navbar {
+  min-height: 76px;
+  background: #fff;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #17243b;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.brand:hover {
+  color: #17243b;
+}
+
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 11px;
+  background: #eaf0ff;
+  color: #3158c8;
+  font-size: 1rem;
+}
+
+.app-navbar .nav-link {
+  padding: 0.6rem 0.8rem;
+  color: #66738a;
+  font-size: 0.93rem;
+}
+
+.app-navbar .nav-link.active,
+.app-navbar .nav-link:hover {
+  color: #3158c8;
+}
+
+.nav-action {
+  margin-left: 0.4rem;
+}
+
+.welcome-section {
+  padding: 5.5rem 0;
+  background:
+    radial-gradient(ellipse at 82% 15%, rgba(116, 150, 255, 0.13), transparent 34%),
+    #fff;
+}
+
+.eyebrow {
+  margin-bottom: 1.25rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.welcome-section h1 {
+  max-width: 650px;
+  margin-bottom: 1.15rem;
+  color: #17243b;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.welcome-copy {
+  max-width: 590px;
+  margin-bottom: 1.8rem;
+  color: #65728a;
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+.welcome-section .btn {
+  padding: 0.75rem 1.1rem;
+  border-radius: 0.7rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.welcome-card {
+  max-width: 355px;
+  margin-left: auto;
+  border-radius: 1.1rem;
+  box-shadow: 0 20px 60px rgba(29, 49, 91, 0.1);
+}
+
+.welcome-card .card-body {
+  padding: 1.7rem;
+}
+
+.welcome-card-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1.5rem;
+  place-items: center;
+  border-radius: 14px;
+  background: #eef2ff;
+  color: #3158c8;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.welcome-card .card-title {
+  margin-bottom: 0.6rem;
+  color: #17243b;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.welcome-card .card-text {
+  margin-bottom: 1.2rem;
+  color: #748097;
+  line-height: 1.6;
+}
+
+.welcome-card .badge {
+  padding: 0.55rem 0.75rem;
+  font-weight: 600;
+}
+
+.content-section {
+  padding: 4.5rem 0 5rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1.8rem;
+}
+
+.section-kicker {
+  margin-bottom: 0.55rem;
+  color: #3158c8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #17243b;
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.section-heading > p {
+  max-width: 360px;
+  margin: 0 0 0.15rem;
+  color: #748097;
+  line-height: 1.6;
+}
+
+.feature-card {
+  border: 1px solid #e7ebf3;
+  border-radius: 0.9rem;
+  box-shadow: 0 5px 20px rgba(29, 49, 91, 0.025);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(29, 49, 91, 0.08);
+}
+
+.feature-card .card-body {
+  padding: 1.5rem;
+}
+
+.feature-number {
+  display: inline-block;
+  margin-bottom: 1.15rem;
+  color: #8290a8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.feature-card .card-title {
+  color: #17243b;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.feature-card .card-text {
+  margin-bottom: 0;
+  color: #748097;
+  line-height: 1.65;
+}
+
+.getting-started {
+  border: 1px solid #e7ebf3;
+  border-radius: 0.8rem;
+  color: #65728a;
+  line-height: 1.7;
+}
+
+.getting-started strong {
+  color: #293852;
+}
+
+.getting-started code {
+  color: #3158c8;
+}
+
+.app-footer {
+  padding: 1.5rem 0;
+  border-top: 1px solid #e8edf5;
+  background: #fff;
+  color: #8792a6;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 991.98px) {
+  .app-navbar .navbar-collapse {
+    padding: 0.75rem 0;
+  }
+
+  .nav-action {
+    align-self: flex-start;
+    margin: 0.5rem 0 0.2rem;
+  }
+
+  .welcome-section {
+    padding: 4rem 0;
+  }
+
+  .welcome-card {
+    max-width: none;
+    margin: 1.5rem 0 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .welcome-section {
+    padding: 3.25rem 0;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .content-section {
+    padding: 3.25rem 0;
+  }
+}
