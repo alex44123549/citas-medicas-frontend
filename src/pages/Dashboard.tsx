@@ -1,109 +1,147 @@
-import { Alert, Card, Col, Container, Row } from 'react-bootstrap'
-const sections = [
-  {
-    number: '01',
-    title: 'Organiza',
-    description: 'Agrupa las herramientas y la información principal de tu aplicación.',
-  },
-  {
-    number: '02',
-    title: 'Construye',
-    description: 'Crea nuevas secciones utilizando los componentes de Bootstrap.',
-  },
-  {
-    number: '03',
-    title: 'Conecta',
-    description: 'Integra tu frontend con servicios y APIs cuando estés listo.',
-  },
+import { Badge, Card, Col, Container, ProgressBar, Row } from 'react-bootstrap'
+import { Link } from 'react-router-dom'
+
+const resumen = [
+  { titulo: 'Citas de hoy', valor: '24', cambio: '+3 respecto a ayer', color: 'blue' },
+  { titulo: 'Pacientes', valor: '186', cambio: '+12 este mes', color: 'violet' },
+  { titulo: 'Por confirmar', valor: '5', cambio: 'Requieren seguimiento', color: 'amber' },
+  { titulo: 'Atendidas', valor: '16', cambio: '67% de la agenda', color: 'green' },
+]
+
+const citasProximas = [
+  { hora: '09:30', paciente: 'María Fernanda López', motivo: 'Medicina general', estado: 'En espera' },
+  { hora: '10:00', paciente: 'Carlos Alberto Ruiz', motivo: 'Control cardiológico', estado: 'Confirmada' },
+  { hora: '10:45', paciente: 'Lucía Torres Mendoza', motivo: 'Consulta pediátrica', estado: 'Confirmada' },
+]
+
+const actividadSemanal = [
+  { dia: 'Lun', valor: 48 },
+  { dia: 'Mar', valor: 72 },
+  { dia: 'Mié', valor: 58 },
+  { dia: 'Jue', valor: 88 },
+  { dia: 'Vie', valor: 66 },
+  { dia: 'Sáb', valor: 38 },
+  { dia: 'Dom', valor: 24 },
 ]
 
 function Dashboard() {
+  const fechaHoy = new Intl.DateTimeFormat('es', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  }).format(new Date())
+
   return (
-    <>
-    
-      <main>
-        {/* <section id="inicio" className="welcome-section">
-          <Container>
-            <Row className="align-items-center g-4">
-              <Col lg={8}>
-                <Badge bg="primary-subtle" text="primary" className="eyebrow">
-                  Proyecto inicial
-                </Badge>
-                <h1>Una base simple para empezar.</h1>
-                <p className="welcome-copy">
-                  Este espacio está listo para que construyas tu aplicación.
-                  Explora la estructura, modifica los componentes y agrega tus
-                  propias secciones.
-                </p>
-                <div className="d-flex flex-wrap gap-3">
-                  <Button variant="primary" size="lg" href="#secciones">
-                    Explorar componentes
-                  </Button>
-                  <Button variant="outline-secondary" size="lg" href="#acerca">
-                    Conocer la base
-                  </Button>
+    <main className="dashboard-page flex-grow-1">
+      <Container fluid className="dashboard-container">
+        <header className="dashboard-header">
+          <div>
+            <p className="dashboard-eyebrow">Resumen de la clínica</p>
+            <h1>¡Buenos días, equipo!</h1>
+            <p className="dashboard-date">{fechaHoy}</p>
+          </div>
+          <Link to="/dashboard/citas" className="btn btn-primary dashboard-primary-action">
+            Ver agenda
+          </Link>
+        </header>
+
+        <Row className="g-3 dashboard-stats">
+          {resumen.map((dato) => (
+            <Col key={dato.titulo} sm={6} xl={3}>
+              <Card className={`dashboard-stat-card dashboard-stat-card--${dato.color}`}>
+                <Card.Body>
+                  <span className="dashboard-stat-label">{dato.titulo}</span>
+                  <strong className="dashboard-stat-value">{dato.valor}</strong>
+                  <span className="dashboard-stat-note">{dato.cambio}</span>
+                </Card.Body>
+              </Card>
+            </Col>
+          ))}
+        </Row>
+
+        <Row className="g-3 dashboard-content">
+          <Col xl={8}>
+            <Card className="dashboard-panel h-100">
+              <Card.Body>
+                <div className="dashboard-panel-heading">
+                  <div>
+                    <h2>Próximas citas</h2>
+                    <p>Pacientes que siguen en la agenda de hoy</p>
+                  </div>
+                  <Link className="dashboard-text-link" to="/dashboard/citas">
+                    Ver todas
+                  </Link>
                 </div>
-              </Col>
-              <Col lg={4}>
-                <Card className="welcome-card border-0">
-                  <Card.Body>
-                    <div className="welcome-card-icon" aria-hidden="true">
-                      {'</>'}
+
+                <div className="dashboard-appointments">
+                  {citasProximas.map((cita) => (
+                    <div className="dashboard-appointment" key={`${cita.hora}-${cita.paciente}`}>
+                      <div className="dashboard-appointment-time">{cita.hora}</div>
+                      <div className="dashboard-appointment-info">
+                        <strong>{cita.paciente}</strong>
+                        <span>{cita.motivo}</span>
+                      </div>
+                      <Badge
+                        bg={cita.estado === 'En espera' ? 'warning' : 'success'}
+                        text={cita.estado === 'En espera' ? 'dark' : undefined}
+                        className="dashboard-appointment-status"
+                      >
+                        {cita.estado}
+                      </Badge>
                     </div>
-                    <Card.Title>Todo listo para personalizar</Card.Title>
-                    <Card.Text>
-                      React, Vite, TypeScript y React Bootstrap ya están
-                      configurados.
-                    </Card.Text>
-                    <Badge bg="success-subtle" text="success" pill>
-                      Configuración inicial completa
-                    </Badge>
-                  </Card.Body>
-                </Card>
-              </Col>
-            </Row>
-          </Container>
-        </section> */}
+                  ))}
+                </div>
+              </Card.Body>
+            </Card>
+          </Col>
 
-        <section id="secciones" className="content-section">
-          <Container>
-            <div className="section-heading">
-              <div>
-                <p className="section-kicker">Punto de partida</p>
-                <h2>Una estructura clara y flexible</h2>
-              </div>
-              <p>
-                Usa estas tarjetas como ejemplo o reemplázalas por contenido de
-                tu proyecto.
-              </p>
+          <Col xl={4}>
+            <Card className="dashboard-panel h-100">
+              <Card.Body>
+                <div className="dashboard-panel-heading">
+                  <div>
+                    <h2>Actividad semanal</h2>
+                    <p>Citas atendidas esta semana</p>
+                  </div>
+                  <span className="dashboard-chart-total">42</span>
+                </div>
+                <div className="dashboard-chart" role="img" aria-label="Gráfico de citas de lunes a domingo">
+                  {actividadSemanal.map((dia) => (
+                    <div className="dashboard-chart-column" key={dia.dia}>
+                      <div className="dashboard-chart-track">
+                        <div className="dashboard-chart-bar" style={{ height: `${dia.valor}%` }} />
+                      </div>
+                      <span>{dia.dia}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="dashboard-capacity">
+                  <div className="dashboard-capacity-label">
+                    <span>Ocupación de hoy</span>
+                    <strong>67%</strong>
+                  </div>
+                  <ProgressBar now={67} aria-label="Ocupación de hoy: 67%" />
+                  <small>16 de 24 espacios ocupados</small>
+                </div>
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
+
+        <Card className="dashboard-welcome">
+          <Card.Body>
+            <div className="dashboard-welcome-mark" aria-hidden="true">+</div>
+            <div>
+              <h2>Todo en orden para hoy</h2>
+              <p>Revisa las próximas consultas y mantén la agenda de la clínica al día.</p>
             </div>
-
-            <Row className="g-4">
-              {sections.map((section) => (
-                <Col key={section.number} md={6} lg={4}>
-                  <Card className="feature-card h-100">
-                    <Card.Body>
-                      <span className="feature-number">{section.number}</span>
-                      <Card.Title>{section.title}</Card.Title>
-                      <Card.Text>{section.description}</Card.Text>
-                    </Card.Body>
-                  </Card>
-                </Col>
-              ))}
-            </Row>
-
-            <Alert variant="light" className="getting-started mt-4">
-              <strong>Para continuar:</strong> edita{' '}
-              <code>src/App.tsx</code> y los estilos en{' '}
-              <code>src/App.css</code>. Puedes consultar los componentes
-              disponibles en la documentación de React Bootstrap.
-            </Alert>
-          </Container>
-        </section>
-      </main>
-
-      
-    </>
+            <Link to="/dashboard/citas" className="btn btn-outline-primary">
+              Abrir agenda
+            </Link>
+          </Card.Body>
+        </Card>
+      </Container>
+    </main>
   )
 }
 

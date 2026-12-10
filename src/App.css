@@ -565,3 +565,355 @@ a {
     display: none;
   }
 }
+
+.dashboard-page {
+  min-width: 0;
+  background: #f5f7fb;
+}
+
+.dashboard-container {
+  max-width: 1400px;
+  padding: 2rem;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-eyebrow {
+  margin: 0 0 0.35rem;
+  color: #3158c8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  color: #17243b;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+}
+
+.dashboard-date {
+  margin: 0.35rem 0 0;
+  color: #748097;
+  text-transform: capitalize;
+}
+
+.dashboard-primary-action {
+  padding: 0.65rem 1rem;
+  border-radius: 0.7rem;
+  font-weight: 600;
+}
+
+.dashboard-stats {
+  margin-bottom: 1rem;
+}
+
+.dashboard-stat-card,
+.dashboard-panel {
+  height: 100%;
+  border: 1px solid #e7ebf3;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(29, 49, 91, 0.035);
+}
+
+.dashboard-stat-card {
+  border-top: 3px solid #3158c8;
+}
+
+.dashboard-stat-card--violet {
+  border-top-color: #7856c7;
+}
+
+.dashboard-stat-card--amber {
+  border-top-color: #e6a817;
+}
+
+.dashboard-stat-card--green {
+  border-top-color: #198754;
+}
+
+.dashboard-stat-card .card-body {
+  display: flex;
+  min-height: 142px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.1rem 1.2rem;
+}
+
+.dashboard-stat-label {
+  color: #748097;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.dashboard-stat-value {
+  color: #17243b;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.dashboard-stat-note {
+  color: #8792a6;
+  font-size: 0.78rem;
+}
+
+.dashboard-content {
+  margin-bottom: 1rem;
+}
+
+.dashboard-panel .card-body {
+  padding: 1.25rem;
+}
+
+.dashboard-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.dashboard-panel-heading h2,
+.dashboard-welcome h2 {
+  margin: 0;
+  color: #17243b;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.dashboard-panel-heading p,
+.dashboard-welcome p {
+  margin: 0.3rem 0 0;
+  color: #8792a6;
+  font-size: 0.84rem;
+}
+
+.dashboard-text-link {
+  flex: 0 0 auto;
+  color: #3158c8;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.dashboard-appointments {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-appointment {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 69px;
+  border-top: 1px solid #eef1f6;
+}
+
+.dashboard-appointment-time {
+  color: #3158c8;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.dashboard-appointment-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.dashboard-appointment-info strong {
+  overflow: hidden;
+  color: #293852;
+  font-size: 0.88rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-appointment-info span {
+  overflow: hidden;
+  color: #8792a6;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-appointment-status {
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.dashboard-chart-total {
+  color: #3158c8;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.dashboard-chart {
+  display: flex;
+  height: 150px;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 0.55rem;
+  padding-top: 0.5rem;
+}
+
+.dashboard-chart-column {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #8792a6;
+  font-size: 0.72rem;
+}
+
+.dashboard-chart-track {
+  display: flex;
+  width: min(28px, 100%);
+  height: 120px;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #eef2ff;
+}
+
+.dashboard-chart-bar {
+  width: 100%;
+  min-height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #6684e6, #3158c8);
+}
+
+.dashboard-capacity {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eef1f6;
+}
+
+.dashboard-capacity-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  color: #65728a;
+  font-size: 0.8rem;
+}
+
+.dashboard-capacity-label strong {
+  color: #293852;
+}
+
+.dashboard-capacity .progress {
+  height: 7px;
+  border-radius: 999px;
+  background: #eef2f8;
+}
+
+.dashboard-capacity .progress-bar {
+  border-radius: 999px;
+  background: #3158c8;
+}
+
+.dashboard-capacity small {
+  display: block;
+  margin-top: 0.45rem;
+  color: #8792a6;
+  font-size: 0.74rem;
+}
+
+.dashboard-welcome {
+  border: 1px solid #dfe7ff;
+  border-radius: 0.9rem;
+  background: linear-gradient(105deg, #fff, #f3f6ff);
+}
+
+.dashboard-welcome .card-body {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.dashboard-welcome-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: #eaf0ff;
+  color: #3158c8;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.dashboard-welcome > .card-body > div:nth-child(2) {
+  flex: 1;
+}
+
+.dashboard-welcome .btn {
+  flex: 0 0 auto;
+  border-radius: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+@media (max-width: 991.98px) {
+  .dashboard-container {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .dashboard-container {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+  }
+
+  .dashboard-primary-action {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.82rem;
+  }
+
+  .dashboard-stat-card .card-body {
+    min-height: 125px;
+  }
+
+  .dashboard-appointment {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .dashboard-appointment-status {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: -0.35rem;
+  }
+
+  .dashboard-welcome .card-body {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .dashboard-welcome > .card-body > div:nth-child(2) {
+    flex-basis: calc(100% - 55px);
+  }
+
+  .dashboard-welcome .btn {
+    margin-left: 54px;
+  }
+}
