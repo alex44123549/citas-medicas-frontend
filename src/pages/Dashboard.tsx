@@ -136,7 +136,7 @@ function Dashboard() {
               <p>Revisa las próximas consultas y mantén la agenda de la clínica al día.</p>
             </div>
             <Link to="/dashboard/citas" className="btn btn-outline-primary">
-              Abrir agenda
+              Abrir Calendario
             </Link>
           </Card.Body>
         </Card>
