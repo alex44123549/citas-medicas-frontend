@@ -512,6 +512,173 @@ a {
   margin: 1rem;
 }
 
+.app-modal {
+  max-width: 680px;
+}
+
+.app-modal .modal-content {
+  border: 0;
+  border-radius: 1rem;
+  box-shadow: 0 18px 48px rgba(29, 49, 91, 0.18);
+}
+
+.app-modal .modal-header {
+  padding: 1.1rem 1.25rem 0.9rem;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.app-modal .modal-title {
+  color: #17243b;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.app-modal .modal-body {
+  padding: 1.25rem;
+}
+
+.patient-form .form-label {
+  margin-bottom: 0.35rem;
+  color: #34445d;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.patient-form .form-control {
+  min-height: 43px;
+  border-color: #dfe5ef;
+  border-radius: 0.65rem;
+}
+
+.patient-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #edf0f5;
+}
+
+.appointment-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #e7ebf3;
+}
+
+.appointment-step {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0.25rem 0.85rem;
+  color: #8792a6;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.appointment-step.is-active,
+.appointment-step.is-complete {
+  color: #3158c8;
+}
+
+.appointment-step.is-active::after,
+.appointment-step.is-complete::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #3158c8;
+  content: '';
+}
+
+.appointment-step-number {
+  display: inline-flex;
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #cfd6e2;
+  border-radius: 50%;
+  color: inherit;
+  font-size: 0.75rem;
+}
+
+.appointment-step.is-active .appointment-step-number,
+.appointment-step.is-complete .appointment-step-number {
+  border-color: #3158c8;
+  background: #3158c8;
+  color: #fff;
+}
+
+.appointment-wizard .form-label {
+  margin-bottom: 0.35rem;
+  color: #34445d;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.appointment-wizard .form-control {
+  min-height: 43px;
+  border-color: #dfe5ef;
+  border-radius: 0.65rem;
+}
+
+.appointment-step-description {
+  margin-bottom: 1rem;
+  color: #748097;
+}
+
+.appointment-wizard-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid #edf0f5;
+}
+
+.appointment-summary-title {
+  margin-bottom: 1rem;
+  color: #17243b;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.appointment-review {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.appointment-review div {
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid #edf0f5;
+  border-radius: 0.65rem;
+}
+
+.appointment-review dt {
+  margin-bottom: 0.25rem;
+  color: #8792a6;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.appointment-review dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #17243b;
+  font-weight: 650;
+}
+
 @media (max-width: 991.98px) {
   .appointments-container {
     padding-right: 1.25rem;
@@ -563,6 +730,16 @@ a {
 
   .appointment-action {
     display: none;
+  }
+
+  .appointment-step {
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.7rem;
+  }
+
+  .appointment-review {
+    grid-template-columns: 1fr;
   }
 }
 
