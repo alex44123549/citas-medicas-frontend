@@ -11,24 +11,20 @@ type PacienteForm = {
     correo: string
 }
 
-type Citas = {
+type Paciente = {
     id: number,
-    cliente: string,
-    contacto: string,
-    canal: string,
-    fechaHora: string,
+    nombre: string,
+    identificacion: string,
+    edad: string,
+    fechaNacimiento: number[],
     estado: string,
     creadaEn: string
 }
-const consultarCitasHoy = async (): Promise<Citas[]> => {
-    const fecha = new Date();
-    const anio = String(fecha.getFullYear());
-    const mes = String(fecha.getMonth() + 1).padStart(2, '0');
-    const day = String(fecha.getDate()).padStart(2, '0');
+const consultarCitasHoy = async (): Promise<Paciente[]> => {
 
-    let resultado = await fetch(`${import.meta.env.VITE_APP_SERVER_DIR}/citas?fecha=${anio}-${mes}-${day}`);
+    let resultado = await fetch(`${import.meta.env.VITE_APP_SERVER_DIR}/pacientes/all`);
     if (!resultado.ok) {
-        throw new Error('Error al consultar las citas de hoy');
+        throw new Error('Error al consultar los pacientes');
     }
     return resultado.json();
 }
@@ -36,12 +32,12 @@ const consultarCitasHoy = async (): Promise<Citas[]> => {
 
 
 function Pacientes() {
-    const [citas, setCitas] = useState<Citas[]>([]);
+    const [citas, setCitas] = useState<Paciente[]>([]);
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(true);
     const [busqueda, setBusqueda] = useState('');
-    const [estadoFiltro, setEstadoFiltro] = useState('todos');
     const [showModal, setShowModal] = useState(false);
+    const [modoEdicion, setModoEdicion] = useState(false);
     const [pacienteForm, setPacienteForm] = useState<PacienteForm>({
         identificacion: '',
         nombre: '',
@@ -60,7 +56,7 @@ function Pacientes() {
             const resultado = await consultarCitasHoy()
             setCitas(resultado)
         } catch {
-            setError('No pudimos cargar las citas de hoy. Intente nuevamente.')
+            setError('No pudimos cargar los pacientes. Intenta nuevamente.')
         } finally {
             setIsLoading(false)
         }
@@ -71,6 +67,7 @@ function Pacientes() {
     }, [])
 
     const nuevoPaciente = () => {
+        setModoEdicion(false)
         setPacienteValidated(false)
         setPacienteForm({
             identificacion: '',
@@ -81,6 +78,21 @@ function Pacientes() {
             correo: '',
         })
         setShowModal(true);
+    }
+
+    const abrirDetallesPaciente = (paciente: Paciente) => {
+        const [anio, mes, dia] = paciente.fechaNacimiento
+        setModoEdicion(true)
+        setPacienteValidated(false)
+        setPacienteForm({
+            identificacion: paciente.identificacion,
+            nombre: paciente.nombre,
+            fechaNacimiento: `${anio}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`,
+            edad: paciente.edad,
+            telefono: '',
+            correo: '',
+        })
+        setShowModal(true)
     }
 
     const actualizarPacienteForm = (campo: keyof PacienteForm, valor: string) => {
@@ -123,53 +135,61 @@ function Pacientes() {
             .filter((cita) => {
                 const coincideBusqueda =
                     !termino ||
-                    cita.cliente.toLowerCase().includes(termino) ||
-                    cita.contacto.toLowerCase().includes(termino)
+                    cita.nombre.toLowerCase().includes(termino) ||
+                    cita.identificacion.toLowerCase().includes(termino)
 
-                const coincideEstado =
-                    estadoFiltro === 'todos' ||
-                    cita.estado.toLowerCase() === estadoFiltro
-
-                return coincideBusqueda && coincideEstado
+                return coincideBusqueda
             })
             .sort((a, b) => {
-                const fechaA = new Date(a.fechaHora).getTime()
-                const fechaB = new Date(b.fechaHora).getTime()
-                return fechaA - fechaB
+                const [anioA = 0, mesA = 0, diaA = 0] = a.fechaNacimiento
+                const [anioB = 0, mesB = 0, diaB = 0] = b.fechaNacimiento
+                return anioA - anioB || mesA - mesB || diaA - diaB
             })
-    }, [citas, busqueda, estadoFiltro])
+    }, [citas, busqueda])
 
-    const contarEstado = (estado: string) =>
-        citas.filter((cita) => cita.estado.toLowerCase() === estado).length
+    const pacientesActivos = citas.filter((paciente) =>
+        paciente.estado.toLowerCase() === 'activo'
+    ).length
+    const fechaActual = new Date()
+    const pacientesNuevosEsteMes = citas.filter((paciente) => {
+        const fechaRegistro = new Date(paciente.creadaEn)
+        return (
+            !Number.isNaN(fechaRegistro.getTime()) &&
+            fechaRegistro.getMonth() === fechaActual.getMonth() &&
+            fechaRegistro.getFullYear() === fechaActual.getFullYear()
+        )
+    }).length
 
-    const formatearHora = (fechaHora: string) => {
-        const fecha = new Date(fechaHora)
+    const formatearFechaNacimiento = (fechaNacimiento: number[]) => {
+        const [anio, mes, dia] = fechaNacimiento
+        const fecha = new Date(anio, mes - 1, dia)
 
-        if (Number.isNaN(fecha.getTime())) {
-            return '--:--'
+        if (
+            !Number.isInteger(anio) ||
+            !Number.isInteger(mes) ||
+            !Number.isInteger(dia) ||
+            fecha.getFullYear() !== anio ||
+            fecha.getMonth() !== mes - 1 ||
+            fecha.getDate() !== dia
+        ) {
+            return fechaNacimiento.join(', ')
         }
 
         return new Intl.DateTimeFormat('es-PE', {
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: true,
-        }).format(fecha)
-    }
-
-    const formatearFecha = (fechaHora: string) => {
-        const fecha = new Date(fechaHora)
-
-        if (Number.isNaN(fecha.getTime())) {
-            return 'Fecha no disponible'
-        }
-
-        return new Intl.DateTimeFormat('es-PE', {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'long',
+            day: '2-digit',
+            month: '2-digit',
             year: 'numeric',
         }).format(fecha)
     }
+
+    const obtenerIniciales = (nombre: string) =>
+        nombre
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((parte) => parte.charAt(0))
+            .join('')
+            .toUpperCase()
 
     const obtenerVarianteEstado = (estado: string) => {
         const estadoNormalizado = estado.toLowerCase()
@@ -182,83 +202,78 @@ function Pacientes() {
     }
 
     return (
-        <main className="appointments-page flex-grow-1">
+        <main className="appointments-page patients-page flex-grow-1">
             <Container fluid className="appointments-container">
-                <header className="appointments-header">
+                <header className="appointments-header patients-header">
                     <div>
-                        <p className="appointments-kicker">Agenda medica</p>
+                        <p className="appointments-kicker">Directorio clínico</p>
                         <h1>Pacientes</h1>
-                        <p className="appointments-date">{formatearFecha(new Date().toISOString())}</p>
+                        <p className="patients-header-copy">
+                            Administra la información y mantén los datos de tus pacientes a mano.
+                        </p>
                     </div>
-                    <div className="btn-group appointments-actions">
-                        <Button variant="primary" className="appointments-refresh" onClick={cargarPacientes}>
+                    <div className="patients-actions">
+                        <Button variant="outline-primary" className="patients-refresh" onClick={cargarPacientes}>
                             Actualizar
                         </Button>
-                        <Button variant="primary" className="appointments-refresh" onClick={nuevoPaciente}>
-                            Nuevo Paciente
+                        <Button variant="primary" className="patients-add" onClick={nuevoPaciente}>
+                            <span aria-hidden="true">+</span>
+                            Nuevo paciente
                         </Button>
                     </div>
                 </header>
 
-                <Row className="g-3 appointments-summary">
-                    <Col sm={6} xl={3}>
-                        <div className="summary-card">
-                            <span className="summary-label">Total</span>
-                            <strong>{citas.length}</strong>
+                <Row className="g-3 patients-summary">
+                    <Col sm={6} xl={4}>
+                        <div className="patients-stat-card">
+                            <span className="patients-stat-mark patients-stat-mark--blue" aria-hidden="true">P</span>
+                            <div>
+                                <span className="patients-stat-label">Pacientes registrados</span>
+                                <strong>{citas.length}</strong>
+                            </div>
                         </div>
                     </Col>
-                    <Col sm={6} xl={3}>
-                        <div className="summary-card summary-card--pending">
-                            <span className="summary-label">Pendientes</span>
-                            <strong>{contarEstado('pendiente')}</strong>
+                    <Col sm={6} xl={4}>
+                        <div className="patients-stat-card">
+                            <span className="patients-stat-mark patients-stat-mark--green" aria-hidden="true">✓</span>
+                            <div>
+                                <span className="patients-stat-label">Pacientes activos</span>
+                                <strong>{pacientesActivos}</strong>
+                            </div>
                         </div>
                     </Col>
-                    <Col sm={6} xl={3}>
-                        <div className="summary-card summary-card--confirmed">
-                            <span className="summary-label">Confirmadas</span>
-                            <strong>{contarEstado('confirmada')}</strong>
-                        </div>
-                    </Col>
-                    <Col sm={6} xl={3}>
-                        <div className="summary-card summary-card--cancelled">
-                            <span className="summary-label">Canceladas</span>
-                            <strong>{contarEstado('cancelada')}</strong>
+                    <Col sm={6} xl={4}>
+                        <div className="patients-stat-card">
+                            <span className="patients-stat-mark patients-stat-mark--violet" aria-hidden="true">+</span>
+                            <div>
+                                <span className="patients-stat-label">Nuevos este mes</span>
+                                <strong>{pacientesNuevosEsteMes}</strong>
+                            </div>
                         </div>
                     </Col>
                 </Row>
 
-                <section className="appointments-panel" aria-label="Listado de citas">
-                    <div className="appointments-toolbar">
+                <section className="appointments-panel patients-panel" aria-label="Directorio de pacientes">
+                    <div className="appointments-toolbar patients-toolbar">
                         <div>
-                            <h2>Listado de citas</h2>
-                            <p>{citasFiltradas.length} resultados</p>
+                            <h2>Directorio de pacientes</h2>
+                            <p>{citasFiltradas.length} {citasFiltradas.length === 1 ? 'paciente' : 'pacientes'}</p>
                         </div>
-                        <div className="appointments-filters">
+                        <div className="appointments-filters patients-filters">
                             <Form.Control
                                 type="search"
-                                placeholder="Buscar paciente o contacto"
+                                placeholder="Buscar por nombre o identificación"
                                 value={busqueda}
                                 onChange={(event) => setBusqueda(event.target.value)}
-                                aria-label="Buscar citas"
+                                aria-label="Buscar pacientes"
                             />
-                            <Form.Select
-                                value={estadoFiltro}
-                                onChange={(event) => setEstadoFiltro(event.target.value)}
-                                aria-label="Filtrar por estado"
-                            >
-                                <option value="todos">Todos los estados</option>
-                                <option value="pendiente">Pendientes</option>
-                                <option value="confirmada">Confirmadas</option>
-                                <option value="cancelada">Canceladas</option>
-                                <option value="completada">Completadas</option>
-                            </Form.Select>
                         </div>
                     </div>
 
                     {isLoading && (
                         <div className="appointments-state" role="status">
                             <Spinner animation="border" size="sm" />
-                            <span>Cargando citas...</span>
+                            <span>Cargando pacientes...</span>
                         </div>
                     )}
 
@@ -269,9 +284,11 @@ function Pacientes() {
                     )}
 
                     {!isLoading && !error && citas.length === 0 && (
-                        <div className="appointments-state">
-                            <strong>No hay citas disponibles para hoy</strong>
-                            <span>Las nuevas citas apareceran en esta agenda.</span>
+                        <div className="appointments-state patients-empty">
+                            <span className="patients-empty-mark" aria-hidden="true">+</span>
+                            <strong>Aún no hay pacientes registrados</strong>
+                            <span>Agrega el primer registro para comenzar tu directorio.</span>
+                            <Button variant="primary" onClick={nuevoPaciente}>Agregar paciente</Button>
                         </div>
                     )}
 
@@ -283,35 +300,47 @@ function Pacientes() {
                     )}
 
                     {!isLoading && !error && citasFiltradas.length > 0 && (
-                        <div className="appointments-list">
-                            {citasFiltradas.map((cita) => (
-                                <article className="appointment-row" key={cita.id}>
-                                    <div className="appointment-time">
-                                        <strong>{formatearHora(cita.fechaHora)}</strong>
-                                        <span>Cita #{cita.id}</span>
+                        <div className="appointments-list patients-list">
+                            <div className="patients-list-heading" aria-hidden="true">
+                                <span>Paciente</span>
+                                <span>Fecha de nacimiento</span>
+                                <span>Edad</span>
+                                <span>Estado</span>
+                                <span></span>
+                            </div>
+                            {citasFiltradas.map((paciente) => (
+                                <article className="patients-row" key={paciente.id}>
+                                    <div className="patients-identity">
+                                        <span className="patients-avatar" aria-hidden="true">
+                                            {obtenerIniciales(paciente.nombre)}
+                                        </span>
+                                        <div>
+                                            <strong>{paciente.nombre}</strong>
+                                            <span>ID: {paciente.identificacion}</span>
+                                        </div>
                                     </div>
-
-                                    <div className="appointment-patient">
-                                        <strong>{cita.cliente}</strong>
-                                        <span>{cita.contacto}</span>
+                                    <div className="patients-data patients-data--birth">
+                                        <span className="patients-mobile-label">Fecha de nacimiento</span>
+                                        <strong>{formatearFechaNacimiento(paciente.fechaNacimiento)}</strong>
                                     </div>
-
-                                    <div className="appointment-details">
-                                        <span>{cita.canal || 'Canal no informado'}</span>
+                                    <div className="patients-data patients-data--age">
+                                        <span className="patients-mobile-label">Edad</span>
+                                        <strong>{paciente.edad ? `${paciente.edad} años` : '—'}</strong>
+                                    </div>
+                                    <div className="patients-status">
                                         <Badge
-                                            bg={obtenerVarianteEstado(cita.estado)}
-                                            text={cita.estado.toLowerCase() === 'pendiente' ? 'dark' : undefined}
+                                            bg={obtenerVarianteEstado(paciente.estado)}
                                             className="appointment-status"
                                         >
-                                            {cita.estado}
+                                            {paciente.estado}
                                         </Badge>
                                     </div>
-
                                     <Button
                                         variant="outline-primary"
                                         size="sm"
-                                        className="appointment-action"
-                                        aria-label={`Ver detalles de la cita de ${cita.cliente}`}
+                                        className="patients-action"
+                                        aria-label={`Ver detalles del paciente ${paciente.nombre}`}
+                                        onClick={() => abrirDetallesPaciente(paciente)}
                                     >
                                         Ver detalles
                                     </Button>
@@ -337,6 +366,7 @@ function Pacientes() {
                                         required
                                         type="text"
                                         inputMode="numeric"
+                                        disabled={modoEdicion}
                                         value={pacienteForm.identificacion}
                                         onChange={(event) => actualizarPacienteForm('identificacion', event.target.value)}
                                     />
@@ -363,6 +393,7 @@ function Pacientes() {
                                     <Form.Control
                                         required
                                         type="date"
+                                        disabled={modoEdicion}
                                         value={pacienteForm.fechaNacimiento}
                                         onChange={(event) => {
                                             const fechaNacimiento = event.target.value
@@ -384,6 +415,7 @@ function Pacientes() {
                                         required
                                         type="number"
                                         min="0"
+                                        disabled={modoEdicion}
                                         value={pacienteForm.edad}
                                         onChange={(event) => actualizarPacienteForm('edad', event.target.value)}
                                     />
@@ -414,17 +446,30 @@ function Pacientes() {
                                     </Form.Control.Feedback>
                                 </Form.Group>
                             </Row>
+                            {modoEdicion && (
+                                <Alert variant="info" className="mt-3 mb-0">
+                                    Esta vista es solo visual: el backend aún no tiene un endpoint para guardar cambios.
+                                </Alert>
+                            )}
                             <div className="patient-form-actions">
-                                <Button variant="secondary" type="button" onClick={() => setShowModal(false)}>
-                                    Cancelar
-                                </Button>
-                                <Button variant="primary" type="submit">
-                                    Guardar paciente
-                                </Button>
+                                {modoEdicion ? (
+                                    <Button variant="primary" type="button" onClick={() => setShowModal(false)}>
+                                        Cerrar vista previa
+                                    </Button>
+                                ) : (
+                                    <>
+                                        <Button variant="secondary" type="button" onClick={() => setShowModal(false)}>
+                                            Cancelar
+                                        </Button>
+                                        <Button variant="primary" type="submit">
+                                            Guardar paciente
+                                        </Button>
+                                    </>
+                                )}
                             </div>
                         </Form>
                     }
-                    title="Nuevo paciente"
+                    title={modoEdicion ? 'Detalles del paciente' : 'Nuevo paciente'}
                     showFooter={false}
                 />
             </Container>

@@ -15,7 +15,7 @@ function App() {
         <DashboardLayout/>
         <Routes>
           <Route path="/dashboard/citas/" element={<Citas />} />
-          <Route path="/dashboard" element={<Dashboard />} />|
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/dashboard/pacientes" element={<Pacientes />} />
         </Routes>
       </div>
